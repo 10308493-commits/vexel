@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Vexel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --dark: #0F172A;
+      --bg: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.1);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.15);
+      --success: #10B981;
+      --error: #EF4444;
+      --warning: #F59E0B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    /* Brand */
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.04);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-full { width: 100%; }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 101;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .mobile-menu-btn.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .mobile-menu-btn.open span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* Mobile Nav Overlay */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav a {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .mobile-nav a:hover { color: var(--primary); }
+
+    .mobile-nav .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .mobile-nav .btn-ghost,
+    .mobile-nav .btn-primary {
+      width: 260px;
+      justify-content: center;
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      z-index: 102;
+    }
+
+    /* Small Hero Banner */
+    .hero-banner {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-banner video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-banner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .hero-banner .container {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Contact Page Layout */
+    .contact-page { padding: 4rem 0; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+    }
+
+    /* Contact Form Section */
+    .contact-form-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form-header {
+      margin-bottom: 2rem;
+    }
+
+    .contact-form-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-form-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all var(--transition);
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group textarea.resize-none { resize: none; }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .form-error {
+      color: var(--error);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-group.error input,
+    .form-group.error select,
+    .form-group.error textarea {
+      border-color: var(--error);
+    }
+
+    .form-group.error .form-error { display: block; }
+
+    .btn-submit {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Contact Info Section */
+    .contact-info-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-item:last-child { margin-bottom: 0; }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .response-time {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .response-time strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Office Hours */
+    .office-hours {
+      background: #f8fafc;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .office-hours h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .hour-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hour-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 4rem;
+    }
+
+    .faq-section h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all var(--transition);
+    }
+
+    .faq-item:hover { border-color: var(--primary); }
+
+    .faq-question {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .faq-answer {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .mobile-nav { padding-top: 80px; }
+      .hero-banner h1 { font-size: 2rem; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .brand { font-size: 1.25rem; }
+      .brand-mark { width: 30px; height: 30px; font-size: 1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-section { padding: 1.5rem; }
+      .info-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="Index.html" class="brand">
+        <div class="brand-mark">VX</div>
+        Vexel
+      </a>
+
+      <nav class="nav-links">
+        <a href="Index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">Client Support Portal</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="Index.html" class="btn btn-ghost-light">Browse Projects</a>
+        <a href="#" class="btn btn-primary">Get Started</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+    <nav>
+      <a href="Index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">Client Support Portal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="mobile-actions">
+      <a href="Index.html" class="btn btn-ghost-light btn-full">Browse Projects</a>
+      <a href="#" class="btn btn-primary btn-full">Get Started</a>
+    </div>
+  </div>
+
+  <!-- Small Hero Banner -->
+  <section class="hero-banner">
+    <video src="https://www.pexels.com/download/video/8632602/" autoplay muted loop playsinline class="hero-video"></video>
+    <div class="hero-banner-overlay"></div>
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Have a question or need support? We're here to help.</p>
+    </div>
+  </section>
+
+  <!-- Contact Page -->
+  <section class="contact-page">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <div class="contact-form-header">
+            <h2>Send us a message</h2>
+            <p>Fill out the form below and our team will get back to you as soon as possible.</p>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" required placeholder="John">
+                <div class="form-error">Please enter your first name</div>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" required placeholder="Doe">
+                <div class="form-error">Please enter your last name</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="you@company.com">
+              <div class="form-error">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="support">Technical Support</option>
+                <option value="sales">Sales & Pricing</option>
+                <option value="partnership">Partnership Opportunities</option>
+                <option value="other">Other</option>
+              </select>
+              <div class="form-error">Please select a subject</div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" required placeholder="How can we help you?" rows="5"></textarea>
+              <div class="form-error">Please enter your message</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-checkbox">
+                <input type="checkbox" required>
+                <span>I agree to the <a href="#" style="color: var(--primary); text-decoration: underline;">Privacy Policy</a></span>
+                <div class="form-error">You must agree to the privacy policy</div>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit btn-full">
+              Send Message
+            </button>
+          </form>
+
+          <!-- Success Message -->
+          <div id="contactSuccess" style="display: none; text-align: center; padding: 2rem;">
+            <div style="width: 64px; height: 64px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">✓</div>
+            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--dark); margin-bottom: 0.5rem;">Message Sent!</h3>
+            <p style="color: var(--text-muted); margin: 0;">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+            <button type="button" class="btn btn-primary btn-submit btn-full" onclick="resetContactForm()">Send Another Message</button>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-section">
+          <div class="info-card">
+            <h3>Get in Touch</h3>
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div class="info-content">
+                <h4>Email</h4>
+                <p>hello@vexel.com</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-content">
+                <h4>Phone</h4>
+                <p>+1 (555) 123-4567</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-content">
+                <h4>Office</h4>
+                <p>123 Innovation Drive, Suite 400<br>San Francisco, CA 94105</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="office-hours">
+            <h3>Office Hours</h3>
+            <div class="hours-list">
+              <div class="hour-item"><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM PST</div>
+              <div class="hour-item"><strong>Saturday:</strong> 10:00 AM - 4:00 PM PST</div>
+              <div class="hour-item"><strong>Sunday:</strong> Closed</div>
+            </div>
+          </div>
+
+          <div class="response-time">
+            <strong>Typical response time:</strong> Within 24 hours
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-question">How long does it take to get a response?</div>
+            <p class="faq-answer">We typically respond to all inquiries within 24 hours, Monday through Friday. Weekend messages are answered the following business day.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">What types of projects do you build?</div>
+            <p class="faq-answer">We specialize in AI-powered digital products including dashboards, e-commerce platforms, mobile apps, and enterprise software solutions.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Do you offer technical support?</div>
+            <p class="faq-answer">Yes, we provide technical support for all our products. Support response time depends on your service tier.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Can I schedule a demo?</div>
+            <p class="faq-answer">Absolutely. Use the contact form above to request a demo, and our team will schedule a time that works for you.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileNav = document.getElementById('mobileNav');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileClose.addEventListener('click', () => {
+      mobileMenuBtn.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Contact Form Handling
+    const contactForm = document.getElementById('contactForm');
+    const contactSuccess = document.getElementById('contactSuccess');
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function showError(field, message) {
+      const group = field.closest('.form-group');
+      const error = group.querySelector('.form-error');
+      group.classList.add('error');
+      error.textContent = message;
+    }
+
+    function clearError(field) {
+      const group = field.closest('.form-group');
+      const error = group.querySelector('.form-error');
+      group.classList.remove('error');
+      error.textContent = '';
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Validate all required fields
+      const fields = contactForm.querySelectorAll('[required]');
+      fields.forEach(field => {
+        if (field.type === 'checkbox') {
+          if (!field.checked) {
+            showError(field, 'This field is required');
+            isValid = false;
+          } else {
+            clearError(field);
+          }
+        } else if (field.type === 'select-one') {
+          if (!field.value) {
+            showError(field, 'Please select an option');
+            isValid = false;
+          } else {
+            clearError(field);
+          }
+        } else {
+          if (!field.value.trim()) {
+            showError(field, 'This field is required');
+            isValid = false;
+          } else if (field.type === 'email' && !validateEmail(field.value.trim())) {
+            showError(field, 'Please enter a valid email address');
+            isValid = false;
+          } else {
+            clearError(field);
+          }
+        }
+      });
+
+      if (isValid) {
+        contactForm.style.display = 'none';
+        contactSuccess.style.display = 'block';
+      }
+    });
+
+    function resetContactForm() {
+      contactForm.reset();
+      contactForm.querySelectorAll('.form-group').forEach(group => {
+        group.classList.remove('error');
+        const error = group.querySelector('.form-error');
+        if (error) error.textContent = '';
+      });
+      contactForm.style.display = 'block';
+      contactSuccess.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

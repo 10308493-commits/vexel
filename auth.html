@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | Vexel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --dark: #0F172A;
+      --bg: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.1);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    /* Brand */
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.04);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-full { width: 100%; }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 101;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .mobile-menu-btn.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .mobile-menu-btn.open span:nth-child(2) { opacity: 0; }
+    .mobile-menu-btn.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* Mobile Nav Overlay */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav a {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .mobile-nav a:hover { color: var(--primary); }
+
+    .mobile-nav .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .mobile-nav .btn-ghost,
+    .mobile-nav .btn-primary {
+      width: 260px;
+      justify-content: center;
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      z-index: 102;
+    }
+
+    /* Auth Page Layout */
+    .auth-page {
+      padding: 3rem 0;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .auth-hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .auth-hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 450px;
+      margin-bottom: 2rem;
+    }
+
+    .auth-hero-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .auth-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .auth-feature-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .auth-feature-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .auth-feature-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .auth-form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .auth-tab {
+      padding: 1rem 0;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-right: 1.5rem;
+    }
+
+    .auth-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .auth-tab:hover { color: var(--text); }
+
+    .auth-form {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .auth-form.active { display: flex; }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .auth-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .auth-field input {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .auth-field input:focus { border-color: var(--primary); }
+
+    .auth-footer {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .auth-footer .auth-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-footer .auth-link:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .mobile-nav { padding-top: 80px; }
+      .auth-container { grid-template-columns: 1fr; gap: 2rem; }
+      .auth-hero { order: 2; text-align: center; }
+      .auth-hero-features { align-items: center; }
+      .auth-feature { justify-content: center; }
+      .auth-form-card { padding: 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      .brand { font-size: 1.25rem; }
+      .brand-mark { width: 30px; height: 30px; font-size: 1rem; }
+      .auth-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="Index.html" class="brand">
+        <div class="brand-mark">VX</div>
+        Vexel
+      </a>
+
+      <nav class="nav-links">
+        <a href="Index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">Client Support Portal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="Index.html" class="btn btn-ghost-light">Browse Projects</a>
+        <a href="#" class="btn btn-primary">Get Started</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+    <nav>
+      <a href="Index.html">Home</a>
+      <a href="projects.html">Projects</a>
+        <a href="about.html">Client Support Portal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="mobile-actions">
+      <a href="Index.html" class="btn btn-ghost-light btn-full">Browse Projects</a>
+      <a href="#" class="btn btn-primary btn-full">Get Started</a>
+    </div>
+  </div>
+
+  <!-- Auth Page -->
+  <section class="auth-page">
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-hero">
+          <h1>Join Vexel</h1>
+          <p>Create an account to access project specifications, manage your portfolio, and unlock AI-powered tools for your digital products.</p>
+          <div class="auth-hero-features">
+            <div class="auth-feature">
+              <div class="auth-feature-icon">🔒</div>
+              <div class="auth-feature-text"><strong>Authorized Access:</strong> View project specifications securely</div>
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon">📊</div>
+              <div class="auth-feature-text"><strong>Project Management:</strong> Track and manage your digital products</div>
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon">🤖</div>
+              <div class="auth-feature-text"><strong>AI-Powered Tools:</strong> Build smarter with artificial intelligence</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-form-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+          </div>
+
+          <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+            <div class="auth-field">
+              <label>Email Address</label>
+              <input type="email" id="loginEmail" required placeholder="you@example.com">
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <input type="password" id="loginPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            <p class="auth-footer">Don't have an account? <span onclick="switchAuthTab('register')" class="auth-link">Create one</span></p>
+          </form>
+
+          <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+            <div class="auth-field">
+              <label>Full Name</label>
+              <input type="text" id="regName" required placeholder="John Doe">
+            </div>
+            <div class="auth-field">
+              <label>Email Address</label>
+              <input type="email" id="regEmail" required placeholder="you@example.com">
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <input type="password" id="regPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            <p class="auth-footer">Already have an account? <span onclick="switchAuthTab('login')" class="auth-link">Sign in</span></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileClose = document.getElementById('mobileClose');
+    const mobileNav = document.getElementById('mobileNav');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileClose.addEventListener('click', () => {
+      mobileMenuBtn.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Auth System
+    const AUTH_KEY = 'vexel_auth_user';
+
+    function getAuthUser() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
+    function setAuthUser(user) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+      window.location.href = 'Index.html';
+    }
+
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active');
+      document.getElementById(`${tab}Form`).classList.add('active');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) return alert('Please fill in all fields');
+      const user = { name: email.split('@')[0], email, password, createdAt: new Date().toISOString() };
+      setAuthUser(user);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      if (!name || !email || !password) return alert('Please fill in all fields');
+      const user = { name, email, password, createdAt: new Date().toISOString() };
+      setAuthUser(user);
+    }
+  </script>
+</body>
+</html>
